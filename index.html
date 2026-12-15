@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f3">
+  <meta name="description" content="KampusKu membantu siswa menjelajahi kampus berdasarkan minat dan kebutuhan.">
+  <title>KampusKu — Temukan kampus yang pas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#beranda" aria-label="KampusKu, beranda"><span class="brand-mark">k.</span><span>KampusKu</span></a>
+    <nav class="nav-links" aria-label="Navigasi utama"><a href="#jelajahi">Jelajahi</a><a href="#cara-kerja">Cara kerja</a></nav>
+    <button class="role-button" id="role-toggle" type="button"><span class="role-dot"></span><span id="role-label">Mode siswa</span><span aria-hidden="true">⌄</span></button>
+  </header>
+
+  <main id="beranda">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="sparkle">✳</span> LANGKAH BESAR, DIMULAI DARI SINI</div>
+        <h1>Temukan kampus<br>yang terasa <em>pas.</em></h1>
+        <p class="hero-text">Cari tempat belajar yang sesuai dengan minat, rencana, dan kemampuanmu. Mulai dari rasa ingin tahu.</p>
+        <a class="primary-link" href="#jelajahi">Mulai jelajahi <span aria-hidden="true">↘</span></a>
+        <div class="hero-note"><span class="avatar-stack"><i>R</i><i>A</i><i>N</i></span><span>Perjalananmu, pilihanmu.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi gedung kampus dan pepohonan" role="img">
+        <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+        <div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <div class="campus-building"><div class="roof"></div><div class="building-body"><div class="building-sign">UNIVERSITAS</div><div class="window-row"><i></i><i></i><i></i><i></i></div><div class="door"></div></div><div class="steps"></div></div>
+        <div class="tree tree-left"><i></i><b></b></div><div class="tree tree-right"><i></i><b></b></div>
+        <div class="art-label"><span>01 / MASA DEPAN</span><b>Mulai dari<br>pilihanmu.</b></div>
+      </div>
+    </section>
+
+    <section class="explore section-wrap" id="jelajahi">
+      <div class="section-heading"><div><div class="eyebrow">DIREKOMENDASIKAN UNTUKMU</div><h2>Jelajahi pilihanmu<span class="period">.</span></h2></div><div class="result-count" id="result-count">Memuat kampus…</div></div>
+      <div class="explore-grid">
+        <aside class="filter-card">
+          <div class="filter-title"><span class="filter-icon">☷</span><div><b>Atur pencarian</b><small>Temukan yang paling cocok</small></div></div>
+          <form id="filter-form">
+            <label for="study-field">Bidang yang diminati</label>
+            <select id="study-field" name="field"><option value="">Semua bidang</option></select>
+            <label for="region">Lokasi kampus</label>
+            <select id="region" name="region"><option value="">Semua lokasi</option></select>
+            <label for="budget">Biaya per semester</label>
+            <select id="budget" name="budget"><option value="">Semua rentang</option><option value="5000000">Hingga Rp5 juta</option><option value="10000000">Hingga Rp10 juta</option><option value="15000000">Hingga Rp15 juta</option></select>
+            <label for="campus-search">Nama kampus</label>
+            <input id="campus-search" name="search" type="search" maxlength="60" placeholder="Contoh: teknologi">
+            <button class="filter-submit" type="submit">Tampilkan kampus <span>→</span></button>
+            <button class="reset-button" id="reset-filters" type="button">Hapus filter</button>
+          </form>
+          <div class="filter-tip"><span>✦</span><p><b>Belum yakin?</b><br>Tanya pembantu AI kami untuk mulai mencari.</p></div>
+        </aside>
+        <div class="results-area"><div class="chips" id="quick-filters" aria-label="Filter bidang cepat"></div><div class="campus-grid" id="campus-list" aria-live="polite"></div><div class="empty-state" id="empty-state" hidden><div class="empty-icon">⌕</div><h3>Belum ada kampus yang cocok</h3><p>Coba ubah filter atau tanyakan ide kepada pembantu AI.</p><button class="text-button" id="clear-empty" type="button">Hapus semua filter →</button></div></div>
+      </div>
+    </section>
+
+    <section class="how-section" id="cara-kerja"><div class="section-wrap how-inner"><div><div class="eyebrow">SINGKAT DAN MUDAH</div><h2>Mulai dari hal<br>yang kamu suka.</h2></div><div class="how-steps"><article><span>01</span><div><b>Ceritakan minatmu</b><p>Pilih bidang dan lokasi yang menarik bagimu.</p></div></article><article><span>02</span><div><b>Bandingkan pilihan</b><p>Lihat program, kisaran biaya, dan suasana kampus.</p></div></article><article><span>03</span><div><b>Tanya pembantu AI</b><p>Dapatkan ide awal dan pertanyaan untuk ditelusuri.</p></div></article></div></div></section>
+    <footer><a class="brand" href="#beranda"><span class="brand-mark">k.</span><span>KampusKu</span></a><p>Temukan arah, satu langkah setiap saat.</p><span class="footer-note">Informasi kampus di demo ini adalah contoh.</span></footer>
+  </main>
+
+  <div class="chat-panel" id="chat-panel" aria-label="Pembantu AI" hidden>
+    <div class="chat-header"><div class="bot-avatar">✳</div><div><b>Teman Kampus</b><small><span class="online-dot"></span> Pembantu pilihan kampus</small></div><button id="chat-close" type="button" aria-label="Tutup chat">×</button></div>
+    <div class="chat-messages" id="chat-messages" aria-live="polite"><div class="message bot-message">Hai! Aku bisa bantu kamu memulai pencarian kampus. Bidang apa yang paling bikin kamu penasaran?</div></div>
+    <div class="suggestion-row"><button type="button" data-prompt="Aku suka teknologi">Teknologi</button><button type="button" data-prompt="Bagaimana memilih kampus?">Tips memilih</button></div>
+    <form class="chat-form" id="chat-form"><label class="sr-only" for="chat-input">Tulis pertanyaan</label><input id="chat-input" maxlength="300" autocomplete="off" placeholder="Tulis pertanyaan…" required><button type="submit" aria-label="Kirim pesan">↑</button></form>
+    <p class="ai-note">Jawaban otomatis berbasis contoh, bukan konseling resmi.</p>
+  </div>
+  <button class="chat-launcher" id="chat-launcher" type="button" aria-label="Buka pembantu kampus"><span>✳</span><b>Tanya Teman Kampus</b></button>
+
+  <dialog id="detail-dialog" class="detail-dialog"><button class="dialog-close" type="button" aria-label="Tutup">×</button><div id="detail-content"></div></dialog>
+  <dialog id="role-dialog" class="role-dialog"><button class="dialog-close" type="button" aria-label="Tutup">×</button><div class="eyebrow">PILIH RUANG KERJAMU</div><h2>Hai, kamu datang sebagai…</h2><p>Mode membantu menyesuaikan alat yang tersedia untukmu.</p><div class="role-options"><button type="button" data-role="student"><span>⌕</span><b>Siswa</b><small>Mencari dan menyimpan kampus pilihan</small></button><button type="button" data-role="staff"><span>▤</span><b>Guru / kesiswaan</b><small>Mengelola data kampus dan melihat ringkasan</small></button></div></dialog>
+
+  <section class="staff-view" id="staff-view" hidden><div class="staff-top"><div><div class="eyebrow">RUANG PENDAMPING</div><h1>Ringkasan pilihan siswa<span class="period">.</span></h1><p>Gunakan contoh ini untuk membantu percakapan bimbingan pendidikan.</p></div><button class="outline-button" id="back-student" type="button">← Kembali ke pencarian</button></div><div class="staff-stats" id="staff-stats"></div><div class="staff-columns"><article class="staff-card"><div class="staff-card-title"><div><h2>Data kampus</h2><p>Tambahkan contoh kampus ke sesi ini.</p></div><span class="staff-badge">MODE DEMO</span></div><form id="campus-form" class="campus-form"><label>Nama kampus<input name="name" required maxlength="70" placeholder="Contoh: Universitas Nusantara"></label><div class="form-row"><label>Kota<input name="city" required maxlength="40" placeholder="Yogyakarta"></label><label>Bidang<select name="field" required><option value="">Pilih bidang</option></select></label></div><div class="form-row"><label>Biaya per semester (Rp)<input name="fee" type="number" required min="0" max="100000000" step="100000" placeholder="7500000"></label><label>Nilai kecocokan (0–100)<input name="match" type="number" required min="0" max="100" value="80"></label></div><label>Deskripsi singkat<input name="description" required maxlength="180" placeholder="Program dan keunggulan kampus"></label><button class="filter-submit" type="submit">＋ Tambahkan kampus</button></form><div class="managed-list" id="managed-list"></div></article><article class="staff-card insights-card"><div class="staff-card-title"><div><h2>Minat yang sering dicari</h2><p>Ringkasan berdasarkan klik pada perangkat ini.</p></div><span class="insight-icon">↗</span></div><div id="interest-insights"></div><div class="privacy-note">Data aktivitas hanya tersimpan di memori halaman demo ini dan akan hilang saat dimuat ulang. Tidak ada akun siswa atau data pribadi yang dikumpulkan.</div></article></div></section>
+</body>
+</html>
